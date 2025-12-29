@@ -1,0 +1,45 @@
+<html>
+<head>
+<title> motivational app</title>
+<style>
+*{font-size:40px; text-align:center; margin:auto;}
+body{background-color:LightSalmon;}
+.fc{border:groove; padding:2%; width:60%; border-radius:30px;}
+
+</style>
+
+</head>
+<body>
+<br/>
+<h1>Motivational Message </h1>
+<br/>
+<div class="fc">
+<form onsubmit="show()">
+<input type="submit" value="Show Message"/>
+</form>
+</div>
+<h2 id="msg"></h2>
+<br/>
+
+<script>
+function show()
+{
+event.preventDefault();
+
+let msg=document.getElementById("msg");
+
+let url="https://quotes-api-self.vercel.app/quote";
+
+fetch(url)
+.then(res=>res.json())
+.then(data=>{
+msg.innerHTML=data.quote+"<br/><br/>"+data.author;
+})
+.catch(err=>{
+msg.innerHTML="issue "+err;
+});
+
+}
+</script>
+</body>
+</html>
